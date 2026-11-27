@@ -433,7 +433,88 @@ Dessa maneira, a tensão variante nesse capacitor é usada como gatilho para o o
 \section{Soluções de controle de velocidade para o motor shunt}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
 \section{Seleção do sistema de medição de rotação}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A medição da velocidade de rotação constitui uma etapa
+fundamental para a análise do comportamento do motor CC
+shunt, permitindo verificar a influência da tensão de
+armadura, da carga mecânica e da modulação por largura
+de pulso (PWM) sobre a velocidade desenvolvida pela máquina.
+
+Durante a seleção do sistema de medição, foram consideradas
+diferentes alternativas, incluindo contadores mecânicos de
+voltas, sensores de efeito Hall e sensores ópticos
+infravermelhos.
+
+Os contadores mecânicos apresentam como característica
+a necessidade de acoplamento ao sistema girante, além de
+fornecerem a quantidade acumulada de rotações, exigindo
+uma referência temporal externa para a determinação da
+velocidade. Os sensores de efeito Hall, por sua vez,
+possibilitam a detecção sem contato mecânico, mediante
+a variação de um campo magnético.
+
+Dentre as alternativas consideradas, optou-se pela
+utilização do sensor óptico infravermelho de barreira
+FC-03, associado a um disco encoder e a uma plataforma
+de processamento Arduino Uno.
+
+O módulo FC-03 utiliza um emissor e um receptor
+infravermelho, associados ao comparador de tensão LM393,
+permitindo converter as interrupções do feixe luminoso
+em pulsos digitais. A frequência desses pulsos está
+diretamente relacionada à velocidade de rotação do eixo.
+
+A velocidade de rotação pode ser determinada pela
+seguinte expressão:
+
+\begin{equation}
+    n = \frac{60 \cdot N}{P \cdot \Delta t}
+    \label{eq:velocidade_tacometro}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $n$ é a velocidade de rotação, em RPM;
+    \item $N$ é o número de pulsos detectados;
+    \item $P$ é o número de pulsos por revolução;
+    \item $\Delta t$ é o intervalo de medição, em segundos.
+\end{itemize}
+
+A escolha do sistema óptico foi fundamentada nas
+seguintes características:
+
+\begin{itemize}
+    \item Ausência de contato mecânico entre o sensor
+    e o elemento girante;
+    \item Baixo custo dos componentes eletrônicos;
+    \item Compatibilidade com as entradas digitais
+    do microcontrolador;
+    \item Possibilidade de monitoramento contínuo
+    da velocidade;
+    \item Facilidade de integração com um display LCD;
+    \item Independência em relação ao circuito de
+    acionamento e controle PWM do motor.
+\end{itemize}
+
+Para o processamento dos pulsos, selecionou-se a
+plataforma Arduino Uno, constituída pelo microcontrolador
+ATmega328P. A utilização de interrupções externas
+permite realizar a contagem dos pulsos independentemente
+das demais operações executadas pelo programa.
+
+A apresentação da velocidade será realizada por meio
+de um display LCD de 16 colunas e duas linhas,
+associado ao circuito integrado PCF8574, responsável
+pela interface de comunicação I2C entre o display
+e o microcontrolador.
+
+Dessa forma, o sistema selecionado possibilita o
+monitoramento da velocidade de rotação em tempo real,
+permitindo a análise experimental das características
+de funcionamento do motor CC shunt e a avaliação
+da resposta do sistema de controle de velocidade.
+
 \section{Seleção do sistema de reversão de rotação}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
 \section{Justificativa da arquitetura escolhida}
@@ -445,9 +526,212 @@ Dessa maneira, a tensão variante nesse capacitor é usada como gatilho para o o
 \section{Estágio de acionamento do motor}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
 \section{Tacômetro digital com microcontrolador}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O sistema de medição da velocidade de rotação do motor CC
+shunt é constituído por um sensor óptico infravermelho
+FC-03 e uma plataforma Arduino Uno, equipada com o
+microcontrolador ATmega328P, que opera com frequência
+de clock de 16 MHz.
+
+O sensor FC-03 possui um diodo emissor infravermelho e
+um fototransistor receptor, dispostos de maneira oposta.
+A interrupção do feixe luminoso pelo elemento encoder
+provoca uma alteração no sinal elétrico do receptor.
+
+O módulo utiliza o comparador de tensão LM393 para
+converter essa variação em um sinal digital, possibilitando
+a identificação das transições lógicas pelo microcontrolador.
+
+A saída digital do sensor é associada à entrada D2 do
+Arduino Uno, correspondente à interrupção externa INT0.
+A utilização desse recurso permite contabilizar os pulsos
+sem depender da execução sequencial do programa principal.
+
+O algoritmo desenvolvido utiliza dois métodos para a
+determinação da velocidade de rotação: a contagem de
+pulsos em um intervalo de tempo e a medição do período
+entre pulsos consecutivos.
+
+Para a contagem de pulsos, a velocidade é determinada por:
+
+\begin{equation}
+    n = \frac{60 \cdot N}{P \cdot \Delta t}
+    \label{eq:rpm_contagem}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $n$ é a velocidade de rotação, em RPM;
+    \item $N$ é o número de pulsos contabilizados;
+    \item $P$ é o número de pulsos por revolução;
+    \item $\Delta t$ é o intervalo de medição, em segundos.
+\end{itemize}
+
+Para situações em que a quantidade de pulsos detectados
+é reduzida, utiliza-se o intervalo de tempo entre duas
+transições consecutivas do sinal digital:
+
+\begin{equation}
+    n = \frac{60}{P \cdot T_p}
+    \label{eq:rpm_periodo}
+\end{equation}
+
+Sendo $T_p$ o período entre pulsos consecutivos, expresso
+em segundos.
+
+Considerando uma velocidade de referência de 8000 RPM,
+a frequência correspondente à rotação mecânica é dada por:
+
+\begin{equation}
+    f_m = \frac{n}{60}
+\end{equation}
+
+\begin{equation}
+    f_m = \frac{8000}{60}
+    \approx 133{,}33 \ \text{Hz}
+\end{equation}
+
+A frequência do sinal produzido pelo sensor depende
+da quantidade de pulsos gerados por revolução, conforme
+a expressão:
+
+\begin{equation}
+    f_p = P \cdot f_m
+\end{equation}
+
+Para reduzir a influência de transições espúrias e
+oscilações na velocidade apresentada, foram incorporados
+dois mecanismos de filtragem ao programa.
+
+O primeiro consiste na rejeição de pulsos consecutivos
+separados por intervalos inferiores a 250 $\mu$s,
+reduzindo a possibilidade de contabilização de
+transições indesejadas.
+
+O segundo mecanismo consiste na aplicação de um filtro
+digital exponencial de primeira ordem, definido por:
+
+\begin{equation}
+    n_f[k] = \alpha n[k] +
+    (1-\alpha)n_f[k-1]
+    \label{eq:filtro_rpm}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $n_f[k]$ é a velocidade filtrada atual;
+    \item $n[k]$ é a velocidade calculada na medição atual;
+    \item $n_f[k-1]$ é a velocidade filtrada anteriormente;
+    \item $\alpha$ é o coeficiente de suavização.
+\end{itemize}
+
+Para o algoritmo desenvolvido, adotou-se um coeficiente
+de suavização igual a 0,4 e um intervalo nominal de
+atualização da velocidade de 500 ms.
+
+Também foi implementada uma rotina de detecção da
+ausência de pulsos, responsável por retornar a indicação
+de velocidade a zero quando não são identificadas novas
+transições dentro do intervalo limite estabelecido.
+
+Dessa maneira, o sistema permite monitorar a magnitude
+da velocidade de rotação do motor de forma contínua,
+independentemente do circuito responsável pela geração
+do sinal PWM.
+
+O código desenvolvido para o microcontrolador encontra-se
+disponível no Apêndice B deste trabalho.
+
 \section{Exibição de velocidade em display LCD}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+Para a apresentação das informações obtidas pelo
+tacômetro digital, foi selecionado um display de cristal
+líquido (LCD) alfanumérico, constituído por 16 colunas
+e duas linhas, compatível com o controlador HD44780.
+
+A comunicação entre o microcontrolador e o display é
+realizada por meio do circuito integrado PCF8574,
+responsável pela expansão das portas de entrada e saída
+digitais utilizando o protocolo de comunicação I2C.
+
+O PCF8574 possui oito portas de entrada e saída
+quase bidirecionais, permitindo realizar a interface
+entre o barramento serial e os sinais de controle
+e dados do display.
+
+A utilização dessa interface reduz a quantidade de
+pinos necessários para a comunicação com o LCD,
+possibilitando uma melhor organização das conexões
+e disponibilizando as demais portas digitais do
+microcontrolador para outras aplicações.
+
+O protocolo I2C utiliza duas linhas de comunicação:
+
+\begin{itemize}
+    \item SDA (\textit{Serial Data}): responsável pela
+    transmissão dos dados;
+
+    \item SCL (\textit{Serial Clock}): responsável pela
+    sincronização da comunicação.
+\end{itemize}
+
+Na plataforma Arduino Uno, essas linhas correspondem,
+respectivamente, aos pinos A4 e A5.
+
+Para o gerenciamento do display, foi utilizada a
+biblioteca \textit{hd44780}, por meio da classe
+\textit{hd44780\_I2Cexp}, que permite a identificação
+automática do endereço I2C e do mapeamento de pinos
+de adaptadores compatíveis.
+
+A interface desenvolvida apresenta uma sequência de
+inicialização, seguida pela indicação da velocidade
+de rotação em RPM e por uma representação gráfica
+proporcional à velocidade medida.
+
+A primeira linha do display é destinada à apresentação
+numérica da velocidade, acompanhada por um indicador
+animado de funcionamento.
+
+A segunda linha apresenta uma barra gráfica composta
+por dez posições, cujo preenchimento é determinado
+pela relação entre a velocidade medida e o valor
+máximo definido para a escala.
+
+A quantidade de segmentos preenchidos pode ser
+representada por:
+
+\begin{equation}
+    B = \min \left(
+    10,
+    \left\lfloor
+    \frac{10 \cdot n_f}{n_{\max}}
+    \right\rfloor
+    \right)
+    \label{eq:barra_lcd}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $B$ é a quantidade de segmentos preenchidos;
+    \item $n_f$ é a velocidade de rotação filtrada;
+    \item $n_{\max}$ é a velocidade máxima da escala
+    gráfica.
+\end{itemize}
+
+A atualização das informações é realizada periodicamente,
+sem a necessidade de apagar completamente o conteúdo
+do display a cada nova medição. Essa estratégia reduz
+a ocorrência de cintilações durante a apresentação
+dos valores.
+
+Dessa forma, a interface permite a visualização local
+da velocidade de rotação do motor CC shunt, dispensando
+a utilização de um computador para o acompanhamento
+das medições durante os ensaios experimentais.
 \section{Sistema de reversão de rotação}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
 \section{Integração dos circuitos e alimentação shunt}
