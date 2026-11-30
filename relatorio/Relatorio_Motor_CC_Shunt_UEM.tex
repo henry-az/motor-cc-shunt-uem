@@ -919,26 +919,1014 @@ Em seu modo oscilador, usamos o timer para gerar um sinal PWM, isso é, um sinal
 Dessa maneira, a tensão variante nesse capacitor é usada como gatilho para o oscilador, gerando um sinal de onda quadrada PWM, onde o potenciômetro é usado para mudar a frequência e a velocidade com que se carrega ou descarrega esse capacitor, modulando o pulso; esse método de operação é descrito e demonstrado oficialmente na documentação, ou "datasheet", do próprio dispositivo.
 
 \chapter{CARACTERÍSTICAS E DIMENSIONAMENTO DO MOTOR}
+
 \section{Definição da configuração construtiva shunt}
-\text{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A configuração de excitação em derivação (shunt) constitui
+um requisito atribuído à equipe para o desenvolvimento
+do protótipo. Nessa configuração, o circuito de campo
+encontra-se associado em paralelo ao circuito de armadura,
+de modo que a corrente fornecida pela fonte corresponde
+à soma das correntes dos dois ramos.
+
+O dimensionamento considera um motor de dois polos
+salientes, oito ranhuras no rotor, oito segmentos
+comutadores e enrolamento de armadura imbricado simplex
+progressivo, disposto em dupla camada.
+
+A memória de cálculo do projeto considera uma faixa
+de tensão de alimentação de 12 a 24 V, adotando 18 V
+como ponto de referência para o dimensionamento e
+1800 RPM como referência de rotação a vazio.
+
+A tabela a seguir apresenta os principais parâmetros
+geométricos e eletromagnéticos utilizados na modelagem.
+
+\begin{table}[H]
+    \centering
+    \caption{Parâmetros de entrada do dimensionamento}
+    \label{tab:dim_entradas}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabularx}{\linewidth}{
+        @{}>{\raggedright\arraybackslash}X cc@{}
+    }
+        \toprule
+        \textbf{Parâmetro} &
+        \textbf{Símbolo} &
+        \textbf{Valor} \\
+        \midrule
+        Número de polos & $P$ & 2 \\
+        Número de ranhuras & $S$ & 8 \\
+        Segmentos comutadores & $K$ & 8 \\
+        Tensão base de projeto & $V_T$ & 18 V \\
+        Rotação base a vazio & $n_b$ & 1800 RPM \\
+        Queda interna adotada & $\Delta V_a$ & 1 V \\
+        Diâmetro do rotor & $D$ & 60 mm \\
+        Comprimento axial do rotor & $L$ & 60 mm \\
+        Largura da sapata polar & $b_p$ & 80 mm \\
+        Dimensões do núcleo polar &
+        $l_p \times e_p$ & $75 \times 15$ mm \\
+        Profundidade média da ranhura & $h_r$ & 20 mm \\
+        Largura média da ranhura & $b_r$ & 10 mm \\
+        Entreferro adotado & $g$ & 0,6 mm \\
+        Indução de referência & $B_{\max}$ & 1,4 T \\
+        Fluxo magnético por polo & $\Phi$ & 1,20 mWb \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026),
+    com base na memória de cálculo do projeto.}
+\end{table}
+
+As dimensões apresentadas correspondem aos parâmetros
+registrados na planilha de dimensionamento. As grandezas
+magnéticas e as condições de funcionamento foram adotadas
+como referências para a obtenção das estimativas
+analíticas da máquina.
+
 \section{Sistema magnético de dois polos}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O sistema de excitação é constituído por dois polos
+magnéticos, cujos enrolamentos são responsáveis pelo
+estabelecimento do fluxo que atravessa o entreferro
+e a armadura.
+
+A área polar efetiva é estimada pelo produto entre
+a largura da sapata polar e o comprimento axial
+do rotor:
+
+\begin{equation}
+    A_p = b_p L
+\end{equation}
+
+Substituindo os valores:
+
+\begin{equation}
+    A_p = 0{,}080 \cdot 0{,}060
+    = 4{,}80 \times 10^{-3}\,\mathrm{m^2}
+\end{equation}
+
+A área transversal do núcleo polar é determinada por:
+
+\begin{equation}
+    A_n = l_p e_p
+\end{equation}
+
+\begin{equation}
+    A_n = 0{,}075 \cdot 0{,}015
+    = 1{,}125 \times 10^{-3}\,\mathrm{m^2}
+\end{equation}
+
+Considerando uma indução magnética de referência
+de 1,4 T, o fluxo máximo estimado para a seção
+do núcleo é dado por:
+
+\begin{equation}
+    \Phi_{\max} = B_{\max} A_n
+\end{equation}
+
+\begin{equation}
+    \Phi_{\max}
+    = 1{,}4 \cdot 1{,}125 \times 10^{-3}
+    = 1{,}575 \times 10^{-3}\,\mathrm{Wb}
+\end{equation}
+
+Para o dimensionamento, foi adotado um fluxo magnético
+por polo de 1,20 mWb, correspondente a aproximadamente
+76,2\% do fluxo máximo estimado.
+
+A indução magnética média no núcleo polar é:
+
+\begin{equation}
+    B_n = \frac{\Phi}{A_n}
+    \approx 1{,}067\,\mathrm{T}
+\end{equation}
+
+A indução magnética média no entreferro pode ser
+determinada pela relação:
+
+\begin{equation}
+    B_g = \frac{\Phi}{A_p}
+\end{equation}
+
+\begin{equation}
+    B_g =
+    \frac{1{,}20 \times 10^{-3}}
+    {4{,}80 \times 10^{-3}}
+    = 0{,}25\,\mathrm{T}
+\end{equation}
+
+A força magnetomotriz necessária para estabelecer
+esse fluxo em um entreferro, por polo, pode ser
+aproximada por:
+
+\begin{equation}
+    \mathcal{F}_g = \frac{B_g g}{\mu_0}
+    \label{eq:dim_fmm_gap}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $\mathcal{F}_g$ é a força magnetomotriz
+    associada ao entreferro;
+
+    \item $B_g$ é a indução magnética no entreferro;
+
+    \item $g$ é o comprimento do entreferro;
+
+    \item $\mu_0$ é a permeabilidade magnética
+    do vácuo.
+\end{itemize}
+
+Substituindo os parâmetros de projeto:
+
+\begin{equation}
+    \mathcal{F}_g =
+    \frac{0{,}25 \cdot 0{,}0006}
+    {4\pi \times 10^{-7}}
+    \approx 119{,}37\,\mathrm{A\cdot esp}
+\end{equation}
+
+Para representar aproximadamente a contribuição
+do circuito ferromagnético, a memória de cálculo
+considera um fator de correção igual a 1,30.
+
+Dessa forma:
+
+\begin{equation}
+    \mathcal{F}_{\mathrm{req}}
+    = k_{\mathrm{sat}}\mathcal{F}_g
+\end{equation}
+
+\begin{equation}
+    \mathcal{F}_{\mathrm{req}}
+    = 1{,}30 \cdot 119{,}37
+    \approx 155{,}18\,\mathrm{A\cdot esp}
+    \label{eq:dim_fmm_req}
+\end{equation}
+
+O modelo considera uma distribuição média do fluxo
+magnético, sem representar explicitamente os efeitos
+de dispersão, espraiamento do fluxo no entreferro
+e não linearidade magnética dos materiais.
+
 \section{Rotor com oito ranhuras}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O rotor apresenta oito ranhuras destinadas à distribuição
+dos condutores do enrolamento de armadura, conforme
+os requisitos construtivos estabelecidos para o projeto.
+
+O modelo geométrico considera diâmetro externo de
+60 mm, comprimento axial de 60 mm, profundidade média
+de ranhura de 20 mm e largura média de 10 mm.
+
+A força contraeletromotriz de uma máquina de corrente
+contínua pode ser expressa por:
+
+\begin{equation}
+    E_a = \frac{PZ\Phi n}{60a}
+    \label{eq:dim_fcem}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $E_a$ é a força contraeletromotriz;
+
+    \item $P$ é o número de polos magnéticos;
+
+    \item $Z$ é o número total de condutores ativos;
+
+    \item $\Phi$ é o fluxo magnético por polo;
+
+    \item $n$ é a velocidade de rotação em RPM;
+
+    \item $a$ é o número de caminhos paralelos.
+\end{itemize}
+
+Para o enrolamento imbricado simplex de dois polos,
+o número de caminhos paralelos é igual a dois.
+
+Considerando a tensão de referência de 18 V e uma
+queda interna estimada de 1 V, obtém-se:
+
+\begin{equation}
+    E_a = V_T - \Delta V_a
+\end{equation}
+
+\begin{equation}
+    E_a = 18 - 1 = 17\,\mathrm{V}
+\end{equation}
+
+Isolando o número de condutores ativos:
+
+\begin{equation}
+    Z_{\mathrm{teo}} =
+    \frac{60E_a a}{P\Phi n_b}
+\end{equation}
+
+\begin{equation}
+    Z_{\mathrm{teo}} =
+    \frac{60 \cdot 17 \cdot 2}
+    {2 \cdot 0{,}0012 \cdot 1800}
+    \approx 472{,}22
+\end{equation}
+
+A quantidade teórica de condutores por ranhura
+corresponde a:
+
+\begin{equation}
+    Z_r = \frac{472{,}22}{8}
+    \approx 59{,}03
+\end{equation}
+
+Para compatibilizar o resultado com a distribuição
+em dupla camada, foram considerados 60 condutores
+por ranhura.
+
+Assim, o número efetivo de condutores ativos é:
+
+\begin{equation}
+    Z = 60 \cdot 8 = 480
+\end{equation}
+
+O fio de cobre considerado para a armadura possui
+bitola 24 AWG e seção transversal nominal de
+0,205 mm$^2$.
+
+A área líquida de cobre por ranhura é:
+
+\begin{equation}
+    A_{\mathrm{Cu,r}}
+    = 60 \cdot 0{,}205
+    = 12{,}30\,\mathrm{mm^2}
+\end{equation}
+
+A área geométrica aproximada da ranhura é:
+
+\begin{equation}
+    A_r = h_r b_r
+    = 20 \cdot 10
+    = 200\,\mathrm{mm^2}
+\end{equation}
+
+O fator de enchimento de cobre é estimado por:
+
+\begin{equation}
+    k_{\mathrm{Cu}} =
+    \frac{A_{\mathrm{Cu,r}}}{A_r}
+\end{equation}
+
+\begin{equation}
+    k_{\mathrm{Cu}} =
+    \frac{12{,}30}{200}
+    = 0{,}0615
+    = 6{,}15\%
+\end{equation}
+
+O fator calculado representa somente a proporção
+geométrica de cobre nu em relação à área aproximada
+da ranhura. A ocupação efetiva também depende do
+isolamento dos condutores, da geometria real e dos
+elementos de fixação.
+
 \section{Comutador com oito segmentos}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O comutador é constituído por oito segmentos condutores,
+denominados lamelas, associados às oito bobinas do
+enrolamento de armadura.
+
+Sua função consiste em estabelecer a conexão elétrica
+entre as bobinas do rotor e as escovas, modificando
+a distribuição da corrente nos condutores conforme
+a posição angular da máquina.
+
+Para o enrolamento imbricado simplex progressivo,
+o passo do comutador é positivo e unitário:
+
+\begin{equation}
+    y_c = +1
+\end{equation}
+
+A representação teórica estabelece que cada bobina
+está associada a dois segmentos consecutivos, com
+fechamento da sequência entre a oitava e a primeira
+lamela.
+
+A quantidade de oito segmentos constitui um requisito
+obrigatório do projeto, independentemente do
+arredondamento realizado no cálculo dos condutores
+ativos da armadura.
+
+O desempenho do comutador está relacionado à qualidade
+do contato elétrico entre as escovas e as lamelas,
+ao isolamento entre segmentos e à continuidade
+elétrica dos enrolamentos.
+
+A resistência de contato e a queda de tensão nas
+escovas influenciam as perdas elétricas e o
+comportamento da máquina durante a comutação.
+
 \section{Distribuição das bobinas e conexões do enrolamento}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O enrolamento de armadura é representado por oito
+bobinas de dupla camada, com passo correspondente
+a um passo polar completo.
+
+O passo polar, expresso em número de ranhuras,
+é determinado por:
+
+\begin{equation}
+    y_p = \frac{S}{P}
+\end{equation}
+
+\begin{equation}
+    y_p = \frac{8}{2} = 4
+\end{equation}
+
+Cada bobina apresenta dois lados ativos, enquanto
+cada ranhura acomoda um lado superior e um lado
+inferior pertencentes a bobinas distintas.
+
+Considerando 60 condutores por ranhura, o número
+de espiras por bobina é:
+
+\begin{equation}
+    N_b = \frac{60}{2}
+    = 30\,\text{espiras}
+\end{equation}
+
+A quantidade total de espiras da armadura é:
+
+\begin{equation}
+    N_a = K N_b
+\end{equation}
+
+\begin{equation}
+    N_a = 8 \cdot 30
+    = 240\,\text{espiras}
+\end{equation}
+
+Como cada espira possui dois condutores ativos:
+
+\begin{equation}
+    Z = 2N_a = 480
+\end{equation}
+
+A tabela a seguir apresenta a distribuição teórica
+das bobinas, relacionando as ranhuras ocupadas e
+os segmentos comutadores correspondentes.
+
+\begin{table}[H]
+    \centering
+    \caption{Distribuição teórica das bobinas da armadura}
+    \label{tab:dim_bobinas}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+
+    \begin{tabular}{@{}cccccc@{}}
+        \toprule
+        \textbf{Bobina} &
+        \shortstack{\textbf{Lamela}\\\textbf{inicial}} &
+        \shortstack{\textbf{Ranhura}\\\textbf{superior}} &
+        \shortstack{\textbf{Ranhura}\\\textbf{inferior}} &
+        \shortstack{\textbf{Lamela}\\\textbf{final}} &
+        \textbf{Espiras} \\
+        \midrule
+        B1 & 1 & 1 & 5 & 2 & 30 \\
+        B2 & 2 & 2 & 6 & 3 & 30 \\
+        B3 & 3 & 3 & 7 & 4 & 30 \\
+        B4 & 4 & 4 & 8 & 5 & 30 \\
+        B5 & 5 & 5 & 1 & 6 & 30 \\
+        B6 & 6 & 6 & 2 & 7 & 30 \\
+        B7 & 7 & 7 & 3 & 8 & 30 \\
+        B8 & 8 & 8 & 4 & 1 & 30 \\
+        \midrule
+        \multicolumn{5}{l}{\textbf{Total de espiras}}
+        & \textbf{240} \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026),
+    com base na memória de cálculo.}
+\end{table}
+
+A distribuição apresentada caracteriza teoricamente
+o enrolamento imbricado simplex progressivo, com
+dois caminhos paralelos de corrente.
+
 \section{Parâmetros elétricos e mecânicos do motor shunt}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+\subsection{Resistência do enrolamento de campo}
+
+O dimensionamento do campo considera duas bobinas
+de 320 espiras, associadas em série entre si e
+constituindo o ramo de excitação em derivação.
+
+Para o enrolamento de campo, foi considerado fio
+de cobre 28 AWG, com resistência linear de
+0,213 $\Omega$/m, referida à temperatura de
+20~$^{\circ}$C.
+
+O comprimento médio de uma espira é estimado por:
+
+\begin{equation}
+    l_m = 2(l_p + e_p) + 0{,}010
+\end{equation}
+
+\begin{equation}
+    l_m = 2(0{,}075 + 0{,}015) + 0{,}010
+    = 0{,}190\,\mathrm{m}
+\end{equation}
+
+O comprimento estimado do condutor por polo é:
+
+\begin{equation}
+    l_f = N_f l_m
+\end{equation}
+
+\begin{equation}
+    l_f = 320 \cdot 0{,}190
+    = 60{,}8\,\mathrm{m}
+\end{equation}
+
+A resistência elétrica de cada bobina de campo
+é determinada por:
+
+\begin{equation}
+    R_{f,p} = l_f r_f
+\end{equation}
+
+\begin{equation}
+    R_{f,p} = 60{,}8 \cdot 0{,}213
+    = 12{,}9504\,\Omega
+\end{equation}
+
+A resistência total estimada do ramo de campo é:
+
+\begin{equation}
+    R_f = 2R_{f,p}
+    = 25{,}9008\,\Omega
+    \label{eq:dim_rf}
+\end{equation}
+
+\subsection{Corrente de excitação}
+
+A corrente de campo em regime permanente pode
+ser estimada pela lei de Ohm:
+
+\begin{equation}
+    I_f = \frac{V_T}{R_f}
+\end{equation}
+
+Para a tensão de referência de 18 V:
+
+\begin{equation}
+    I_f = \frac{18}{25{,}9008}
+    \approx 0{,}6950\,\mathrm{A}
+\end{equation}
+
+A força magnetomotriz estimada por polo é:
+
+\begin{equation}
+    \mathcal{F}_f = N_f I_f
+\end{equation}
+
+\begin{equation}
+    \mathcal{F}_f =
+    320 \cdot 0{,}6950
+    \approx 222{,}39\,\mathrm{A\cdot esp}
+\end{equation}
+
+O valor calculado é superior à força magnetomotriz
+requerida pelo modelo magnético simplificado,
+embora essa comparação não determine isoladamente
+o fluxo efetivamente produzido.
+
+\subsection{Corrente de armadura}
+
+Para o dimensionamento da armadura, foi considerada
+uma densidade de corrente de referência de
+5 A/mm$^2$.
+
+A corrente de referência por condutor é:
+
+\begin{equation}
+    I_c = J_{\mathrm{adm}} A_{\mathrm{Cu}}
+\end{equation}
+
+\begin{equation}
+    I_c = 5 \cdot 0{,}205
+    = 1{,}025\,\mathrm{A}
+\end{equation}
+
+Considerando dois caminhos paralelos:
+
+\begin{equation}
+    I_a = a I_c
+\end{equation}
+
+\begin{equation}
+    I_a = 2 \cdot 1{,}025
+    = 2{,}05\,\mathrm{A}
+    \label{eq:dim_ia}
+\end{equation}
+
+A corrente de 2,05 A representa uma referência
+de dimensionamento baseada na densidade de corrente
+adotada, não constituindo uma determinação
+experimental da corrente nominal da máquina.
+
+\subsection{Constante eletromecânica}
+
+A constante construtiva da máquina pode ser obtida
+a partir da equação da força contraeletromotriz:
+
+\begin{equation}
+    K_a = \frac{PZ}{2\pi a}
+\end{equation}
+
+Substituindo os parâmetros construtivos:
+
+\begin{equation}
+    K_a =
+    \frac{2 \cdot 480}{2\pi \cdot 2}
+    \approx 76{,}394
+\end{equation}
+
+Considerando o fluxo magnético adotado:
+
+\begin{equation}
+    K_a\Phi =
+    76{,}394 \cdot 0{,}0012
+\end{equation}
+
+\begin{equation}
+    K_a\Phi
+    \approx 0{,}09167\,\mathrm{V\cdot s/rad}
+\end{equation}
+
+No modelo eletromecânico ideal, esse valor é
+numericamente equivalente à constante de conjugado,
+expressa em N$\cdot$m/A.
+
 \section{Estimativas de corrente, conjugado e velocidade no motor shunt}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+\subsection{Estimativa da velocidade de rotação}
+
+A velocidade teórica pode ser determinada isolando
+a rotação na expressão da força contraeletromotriz:
+
+\begin{equation}
+    n = \frac{60aE_a}{PZ\Phi}
+    \label{eq:dim_rpm}
+\end{equation}
+
+Para a condição de referência de 18 V, considerando
+uma força contraeletromotriz de 17 V:
+
+\begin{equation}
+    n =
+    \frac{60 \cdot 2 \cdot 17}
+    {2 \cdot 480 \cdot 0{,}0012}
+\end{equation}
+
+\begin{equation}
+    n \approx 1770{,}83\,\mathrm{RPM}
+\end{equation}
+
+A diferença em relação à referência de 1800 RPM
+decorre do arredondamento do número de condutores
+ativos da armadura.
+
+Na aba principal da memória de cálculo, as quedas
+internas adotadas para 12 V e 24 V são de 0,5 V
+e 1 V, respectivamente.
+
+Dessa forma, para 12 V:
+
+\begin{equation}
+    n_{12V} =
+    \frac{60 \cdot 2 \cdot 11{,}5}
+    {2 \cdot 480 \cdot 0{,}0012}
+    \approx 1197{,}92\,\mathrm{RPM}
+\end{equation}
+
+Para 24 V:
+
+\begin{equation}
+    n_{24V} =
+    \frac{60 \cdot 2 \cdot 23}
+    {2 \cdot 480 \cdot 0{,}0012}
+    \approx 2395{,}83\,\mathrm{RPM}
+\end{equation}
+
+Esses resultados consideram a hipótese de fluxo
+magnético constante.
+
+\subsection{Estimativa da potência mecânica}
+
+Para a condição de referência sob carga a 24 V,
+a memória de cálculo considera uma força
+contraeletromotriz de 20 V e uma corrente
+de armadura de 2,05 A.
+
+A potência eletromagnética convertida é:
+
+\begin{equation}
+    P_{\mathrm{conv}} = E_a I_a
+\end{equation}
+
+\begin{equation}
+    P_{\mathrm{conv}} =
+    20 \cdot 2{,}05
+    = 41\,\mathrm{W}
+\end{equation}
+
+Considerando um fator estimado de aproveitamento
+mecânico e magnético de 0,72, a potência útil
+no eixo é:
+
+\begin{equation}
+    P_{\mathrm{eixo}}
+    = \eta_m P_{\mathrm{conv}}
+\end{equation}
+
+\begin{equation}
+    P_{\mathrm{eixo}}
+    = 0{,}72 \cdot 41
+    = 29{,}52\,\mathrm{W}
+\end{equation}
+
+Convertendo a potência para horsepower:
+
+\begin{equation}
+    P_{\mathrm{HP}}
+    = \frac{29{,}52}{745{,}7}
+    \approx 0{,}0396\,\mathrm{HP}
+\end{equation}
+
+Convertendo para cavalo-vapor:
+
+\begin{equation}
+    P_{\mathrm{cv}}
+    = \frac{29{,}52}{735{,}5}
+    \approx 0{,}0401\,\mathrm{cv}
+\end{equation}
+
+Portanto, a potência mecânica útil estimada
+corresponde aproximadamente a 1/25 HP.
+
+O fator de aproveitamento adotado não representa
+o rendimento global da máquina, uma vez que não
+considera diretamente todas as perdas elétricas,
+incluindo o consumo do ramo de excitação.
+
+\subsection{Estimativa do conjugado eletromagnético}
+
+O conjugado eletromagnético desenvolvido pela
+máquina pode ser determinado por:
+
+\begin{equation}
+    T_{\mathrm{ind}} = K_a\Phi I_a
+\end{equation}
+
+Substituindo os valores calculados:
+
+\begin{equation}
+    T_{\mathrm{ind}}
+    = 0{,}09167 \cdot 2{,}05
+\end{equation}
+
+\begin{equation}
+    T_{\mathrm{ind}}
+    \approx 0{,}1879\,\mathrm{N\cdot m}
+\end{equation}
+
+Para a estimativa do conjugado útil no eixo,
+a memória de cálculo considera uma velocidade
+de referência de 2100 RPM.
+
+A velocidade angular correspondente é:
+
+\begin{equation}
+    \omega_m = \frac{2\pi n}{60}
+\end{equation}
+
+\begin{equation}
+    \omega_m =
+    \frac{2\pi \cdot 2100}{60}
+    \approx 219{,}91\,\mathrm{rad/s}
+\end{equation}
+
+O conjugado útil estimado é:
+
+\begin{equation}
+    T_{\mathrm{eixo}}
+    = \frac{P_{\mathrm{eixo}}}{\omega_m}
+\end{equation}
+
+\begin{equation}
+    T_{\mathrm{eixo}}
+    = \frac{29{,}52}{219{,}91}
+    \approx 0{,}1342\,\mathrm{N\cdot m}
+\end{equation}
+
+O resultado corresponde ao conjugado útil estimado
+para a condição de referência considerada, não
+representando o conjugado máximo da máquina.
+
+\subsection{Desempenho teórico em função da tensão}
+
+A memória de cálculo contempla uma análise
+paramétrica do comportamento da máquina para
+tensões compreendidas entre 12 V e 24 V.
+
+Para essa análise, a queda interna de tensão
+foi representada pela expressão:
+
+\begin{equation}
+    \Delta V_a = 0{,}5 + 0{,}02V_T
+\end{equation}
+
+A força contraeletromotriz estimada a vazio é:
+
+\begin{equation}
+    E_{a,0} = V_T - \Delta V_a
+\end{equation}
+
+A potência dissipada no enrolamento de campo
+é determinada por:
+
+\begin{equation}
+    P_f = \frac{V_T^2}{R_f}
+\end{equation}
+
+Para a estimativa da potência útil sob carga,
+considera-se uma força contraeletromotriz equivalente
+a 87\% do valor estimado a vazio:
+
+\begin{equation}
+    P_{\mathrm{eixo,est}}
+    = 0{,}87E_{a,0}I_a\eta_m
+\end{equation}
+
+Os resultados obtidos são apresentados na
+tabela a seguir.
+
+\begin{table}[H]
+    \centering
+    \caption{Desempenho teórico em função da tensão}
+    \label{tab:dim_desempenho}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+
+    \begin{tabular}{@{}rrrrrr@{}}
+        \toprule
+        $V_T$ (V) &
+        $I_f$ (A) &
+        $P_f$ (W) &
+        $E_{a,0}$ (V) &
+        $n_0$ (RPM) &
+        $P_{\mathrm{eixo}}$ (W) \\
+        \midrule
+        12 & 0,463 & 5,56  & 11,26 & 1173 & 14,46 \\
+        14 & 0,541 & 7,57  & 13,22 & 1377 & 16,98 \\
+        16 & 0,618 & 9,88  & 15,18 & 1581 & 19,49 \\
+        18 & 0,695 & 12,51 & 17,14 & 1785 & 22,01 \\
+        20 & 0,772 & 15,44 & 19,10 & 1990 & 24,53 \\
+        22 & 0,849 & 18,69 & 21,06 & 2194 & 27,04 \\
+        24 & 0,927 & 22,24 & 23,02 & 2398 & 29,56 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026),
+    com base na memória de cálculo do projeto.}
+\end{table}
+
+A tendência aproximadamente linear de crescimento
+da velocidade decorre da hipótese de fluxo magnético
+constante empregada no modelo.
+
+Entretanto, em uma máquina com excitação shunt,
+a alteração da tensão terminal também modifica
+a corrente de campo, podendo ocasionar variações
+no fluxo magnético.
+
+Dessa forma, os resultados apresentados constituem
+estimativas analíticas condicionadas às hipóteses
+adotadas, devendo ser interpretados como referências
+para a caracterização experimental da máquina.
 
 \chapter{ALTERNATIVAS E SOLUÇÕES SELECIONADAS}
 \section{Dimensionamento e alimentação do campo shunt}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A alimentação do campo é condicionada pela configuração
+shunt, estabelecida como requisito para o desenvolvimento
+do projeto.
+
+O ramo de excitação é representado por duas bobinas
+de campo associadas em série entre si, constituindo
+um circuito em paralelo com a armadura.
+
+A memória de cálculo considera 320 espiras por polo
+e fio de cobre 28 AWG, resultando em uma resistência
+total estimada de 25,9008 $\Omega$.
+
+O critério utilizado para avaliar o dimensionamento
+do campo consiste na comparação entre a força
+magnetomotriz produzida pelos enrolamentos e a
+força magnetomotriz requerida pelo modelo magnético.
+
+A corrente de excitação é determinada por:
+
+\begin{equation}
+    I_f = \frac{V_T}{R_f}
+\end{equation}
+
+A força magnetomotriz produzida por polo é:
+
+\begin{equation}
+    \mathcal{F}_f = N_f I_f
+\end{equation}
+
+A potência dissipada no enrolamento de campo é:
+
+\begin{equation}
+    P_f = V_T I_f = I_f^2 R_f
+\end{equation}
+
+A tabela a seguir apresenta os resultados estimados
+para diferentes tensões de alimentação.
+
+\begin{table}[H]
+    \centering
+    \caption{Estimativas elétricas e magnéticas do campo}
+    \label{tab:campo_shunt_estimativas}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+
+    \begin{tabular}{@{}rrrr@{}}
+        \toprule
+        $V_T$ (V) &
+        $I_f$ (A) &
+        $\mathcal{F}_f$ (A$\cdot$esp) &
+        $P_f$ (W) \\
+        \midrule
+        12 & 0,463 & 148,26 & 5,56 \\
+        18 & 0,695 & 222,39 & 12,51 \\
+        24 & 0,927 & 296,52 & 22,24 \\
+        \bottomrule
+    \end{tabular}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026),
+    com base na memória de cálculo.}
+\end{table}
+
+A força magnetomotriz requerida pelo modelo magnético
+é de aproximadamente 155,18 A$\cdot$esp por polo.
+
+Para a tensão de referência de 18 V, a força
+magnetomotriz estimada supera o valor requerido.
+Entretanto, para 12 V, o resultado é ligeiramente
+inferior.
+
+Essa condição evidencia que a hipótese de fluxo
+magnético constante não pode ser assegurada para
+toda a faixa de tensão considerada.
+
+Outro aspecto relevante corresponde à potência
+dissipada pelo enrolamento de campo, que aumenta
+aproximadamente com o quadrado da tensão aplicada,
+considerando resistência constante.
+
+A elevação da temperatura dos condutores modifica
+a resistência elétrica do enrolamento e,
+consequentemente, a corrente de excitação.
+
+Portanto, o dimensionamento do campo deve ser
+interpretado considerando simultaneamente os
+aspectos elétricos, magnéticos e térmicos da
+máquina.
+
 \section{Soluções de controle de velocidade para o motor shunt}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O controle da velocidade de um motor de corrente
+contínua com excitação em derivação pode ser
+analisado a partir da relação entre a tensão
+de armadura, a corrente elétrica e o fluxo
+magnético.
+
+Entre os princípios de controle aplicáveis às
+máquinas de corrente contínua, destacam-se:
+
+\begin{itemize}
+
+    \item Variação da tensão aplicada à armadura;
+
+    \item Variação da resistência associada ao
+    circuito de armadura;
+
+    \item Alteração da corrente de excitação
+    e do fluxo magnético;
+
+    \item Modulação por largura de pulso (PWM).
+
+\end{itemize}
+
+Conforme os requisitos estabelecidos pelo docente,
+o sistema de controle de velocidade deverá utilizar
+a técnica de modulação por largura de pulso,
+empregando o circuito integrado NE555.
+
+A adoção dessa técnica permite modificar o valor
+médio da tensão associada ao acionamento da armadura,
+sem depender exclusivamente da dissipação de
+potência em elementos resistivos.
+
+O ciclo de trabalho do sinal PWM é definido por:
+
+\begin{equation}
+    d = \frac{t_{\mathrm{on}}}{T}
+\end{equation}
+
+Em que:
+
+\begin{itemize}
+    \item $d$ é o ciclo de trabalho;
+
+    \item $t_{\mathrm{on}}$ é o intervalo em que
+    o sinal permanece no nível ativo;
+
+    \item $T$ é o período do sinal PWM.
+\end{itemize}
+
+Para um sinal ideal que alterna entre zero e a
+tensão de alimentação, seu valor médio é:
+
+\begin{equation}
+    \overline{V} = dV_T
+\end{equation}
+
+A relação apresentada permite compreender a
+influência do ciclo de trabalho sobre a tensão
+média associada ao acionamento.
+
+Entretanto, a velocidade efetiva da máquina
+também depende da corrente de armadura, do fluxo
+magnético, das perdas e da carga mecânica.
+
+A verificação do controle deverá relacionar
+a forma de onda observada no osciloscópio
+à velocidade indicada pelo tacômetro digital.
+
 \section{Seleção do sistema de medição de rotação}
 
 A medição da velocidade de rotação constitui uma etapa
@@ -1023,9 +2011,85 @@ de funcionamento do motor CC shunt e a avaliação
 da resposta do sistema de controle de velocidade.
 
 \section{Seleção do sistema de reversão de rotação}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O sentido de rotação de uma máquina de corrente
+contínua está relacionado ao sentido do conjugado
+eletromagnético desenvolvido pela interação entre
+o fluxo magnético e a corrente de armadura.
+
+Essa relação é representada por:
+
+\begin{equation}
+    T_{\mathrm{ind}} = K_a\Phi I_a
+\end{equation}
+
+A alteração do sinal de apenas uma dessas grandezas
+modifica o sentido do conjugado eletromagnético.
+
+Por outro lado, a inversão simultânea do fluxo
+magnético e da corrente de armadura mantém
+o sinal do produto e, consequentemente, o
+sentido do conjugado.
+
+Entre as alternativas apresentadas para atender
+ao requisito de reversão, encontram-se as chaves
+de contato duplo reversível e os circuitos
+em ponte H.
+
+As chaves de contato duplo reversível constituem
+uma solução de comutação eletromecânica, enquanto
+os circuitos em ponte H permitem realizar
+a alteração eletrônica da polaridade do circuito
+controlado.
+
+A avaliação dessas alternativas considera a
+compatibilidade com a tensão de alimentação,
+a corrente solicitada pela máquina, a natureza
+indutiva dos enrolamentos e o sistema de controle
+PWM.
+
+A especificação definitiva do dispositivo de
+reversão deverá corresponder ao componente
+efetivamente utilizado no protótipo, considerando
+seus parâmetros elétricos e suas características
+de comutação.
+
 \section{Justificativa da arquitetura escolhida}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A arquitetura do protótipo reúne a máquina de
+corrente contínua com excitação em derivação,
+o sistema de controle de velocidade, o sistema
+de instrumentação digital e o sistema de reversão
+do sentido de rotação.
+
+A configuração shunt, a quantidade de polos,
+ranhuras e segmentos comutadores, o enrolamento
+imbricado progressivo e a utilização do temporizador
+NE555 decorrem dos requisitos estabelecidos
+para o desenvolvimento do trabalho.
+
+As decisões de dimensionamento registradas na
+memória de cálculo incluem os parâmetros geométricos,
+a quantidade de condutores ativos e as características
+previstas para os enrolamentos de campo e armadura.
+
+Para o sistema de instrumentação, foram utilizados
+como referência o sensor óptico FC-03, a plataforma
+Arduino Uno e um display LCD de 16 colunas e
+duas linhas, associado ao circuito integrado
+PCF8574.
+
+A separação funcional entre o sistema de controle
+PWM e o sistema de medição permite acompanhar
+a resposta mecânica da máquina sem que a indicação
+de velocidade dependa diretamente do ciclo de
+trabalho informado pelo circuito de controle.
+
+A organização do projeto em subsistemas facilita
+a identificação das funções de excitação,
+acionamento, instrumentação e reversão, contribuindo
+para a análise individual e integrada dos elementos
+que constituem o protótipo.
 
 \chapter{SISTEMAS ELETRÔNICOS AUXILIARES}
 \section{Controle PWM utilizando o temporizador 555}
@@ -1241,22 +2305,415 @@ a utilização de um computador para o acompanhamento
 das medições durante os ensaios experimentais.
 \section{Sistema de reversão de rotação}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
 \section{Integração dos circuitos e alimentação shunt}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A integração dos circuitos eletrônicos auxiliares
+ao motor CC shunt compreende a associação entre
+os sistemas de excitação, acionamento, controle
+de velocidade, medição de rotação e reversão
+do sentido de giro.
+
+O circuito de campo é responsável pelo estabelecimento
+do fluxo magnético necessário à conversão
+eletromecânica de energia, enquanto o circuito
+de armadura está associado ao desenvolvimento
+do conjugado eletromagnético.
+
+O sistema de controle de velocidade utiliza
+um sinal PWM gerado pelo circuito integrado
+NE555, cuja função consiste em estabelecer
+o sinal de controle associado ao acionamento
+da máquina.
+
+O sistema de instrumentação digital é constituído
+pelo sensor óptico infravermelho FC-03, pela
+plataforma Arduino Uno e pelo display LCD
+com interface PCF8574.
+
+O sensor realiza a aquisição das informações
+relacionadas à rotação, enquanto o microcontrolador
+processa os pulsos recebidos e determina a
+velocidade correspondente em RPM.
+
+A informação calculada é apresentada localmente
+no display LCD, possibilitando o acompanhamento
+do comportamento mecânico da máquina durante
+a atuação do sistema de controle.
+
+A memória de cálculo considera uma faixa de
+alimentação da máquina compreendida entre
+12 V e 24 V. Entretanto, os circuitos de
+instrumentação possuem requisitos próprios
+de alimentação e níveis lógicos.
+
+Dessa forma, a tensão de alimentação da máquina
+não corresponde necessariamente à tensão
+admissível pelos componentes eletrônicos
+responsáveis pela medição e pelo processamento
+dos sinais.
+
+Outro aspecto relevante da integração consiste
+na presença de interferências elétricas
+associadas à comutação da máquina e ao
+chaveamento do estágio de potência.
+
+Essas perturbações podem influenciar os sinais
+digitais provenientes do sensor de rotação,
+ocasionando transições indesejadas e alterações
+nos valores calculados pelo microcontrolador.
+
+O processamento digital empregado no tacômetro
+contribui para a rejeição de determinadas
+transições espúrias e para a suavização da
+velocidade apresentada.
+
+A organização funcional do sistema permite
+distinguir os circuitos responsáveis pela
+conversão de energia daqueles destinados
+ao controle e à instrumentação.
+
+A integração desses subsistemas possibilita
+a análise simultânea das grandezas elétricas
+e mecânicas associadas ao funcionamento do
+motor CC shunt, especialmente durante a
+avaliação do controle de velocidade por PWM.
 
 \chapter{METODOLOGIA DE DESENVOLVIMENTO}
+
 \section{Planejamento e modelagem teórica}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O planejamento do projeto foi estruturado a
+partir dos requisitos construtivos e funcionais
+estabelecidos na disciplina de Máquinas
+Elétricas I.
+
+A configuração de excitação em derivação,
+os dois polos magnéticos, as oito ranhuras
+e os oito segmentos comutadores constituíram
+as condições iniciais para a modelagem
+da máquina.
+
+Para organizar o dimensionamento, foi utilizada
+uma planilha eletrônica composta por quatro
+abas, destinadas aos parâmetros de entrada,
+aos cálculos eletromagnéticos, às estimativas
+de desempenho, à representação das conexões
+da armadura e à organização das equações
+analíticas.
+
+A modelagem teórica compreendeu as seguintes
+etapas:
+
+\begin{enumerate}
+
+    \item Definição dos parâmetros geométricos
+    da máquina;
+
+    \item Estimativa das áreas do circuito
+    magnético;
+
+    \item Determinação do fluxo magnético
+    de referência;
+
+    \item Estimativa da força magnetomotriz
+    requerida pelo circuito magnético;
+
+    \item Determinação da quantidade de
+    condutores ativos da armadura;
+
+    \item Análise da distribuição teórica
+    das bobinas e dos segmentos comutadores;
+
+    \item Estimativa da resistência e da
+    corrente do enrolamento de campo;
+
+    \item Estimativa da corrente de armadura;
+
+    \item Determinação das constantes
+    eletromecânicas da máquina;
+
+    \item Estimativa da velocidade, potência
+    mecânica e conjugado.
+
+\end{enumerate}
+
+A tensão de 18 V e a velocidade de 1800 RPM
+foram empregadas como referências para o
+dimensionamento a vazio.
+
+A faixa compreendida entre 12 V e 24 V foi
+considerada para a análise paramétrica do
+comportamento da máquina.
+
+A utilização de uma planilha eletrônica
+possibilitou organizar as equações, relacionar
+os parâmetros de entrada aos resultados
+calculados e identificar a influência das
+hipóteses adotadas sobre as estimativas
+de desempenho.
+
 \section{Seleção de materiais e componentes}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A especificação dos materiais e componentes
+foi organizada considerando os requisitos
+construtivos da máquina e as funcionalidades
+dos sistemas eletrônicos auxiliares.
+
+Para os enrolamentos de campo e armadura,
+foram consideradas diferentes bitolas de
+condutores de cobre, em função das
+características elétricas atribuídas
+a cada circuito.
+
+Os componentes eletrônicos foram definidos
+considerando as funções de geração do
+sinal PWM, aquisição de pulsos, processamento
+digital e apresentação das informações
+de velocidade.
+
+A tabela a seguir reúne os principais
+elementos identificados na documentação
+do projeto.
+
+\begin{table}[H]
+    \centering
+    \caption{Principais materiais e componentes do projeto}
+    \label{tab:mat_projeto}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+
+    \begin{tabularx}{\linewidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{0.32\linewidth}
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+        \toprule
+        \textbf{Elemento} &
+        \textbf{Especificação ou função} \\
+        \midrule
+
+        Enrolamento de armadura &
+        Fio de cobre 24 AWG, com seção nominal
+        de 0,205 mm$^2$. \\
+
+        Enrolamento de campo &
+        Fio de cobre 28 AWG, com resistência
+        linear de referência de 0,213 $\Omega$/m. \\
+
+        Circuito magnético &
+        Dois polos salientes e rotor com
+        oito ranhuras. \\
+
+        Comutador &
+        Oito segmentos condutores. \\
+
+        Escovas &
+        Contato elétrico entre o circuito
+        externo e o comutador. \\
+
+        Alimentação &
+        Bateria, conforme requisito do projeto. \\
+
+        NE555 &
+        Geração do sinal PWM. \\
+
+        Arduino Uno &
+        Processamento digital e cálculo
+        da velocidade. \\
+
+        FC-03 &
+        Detecção óptica dos pulsos de rotação. \\
+
+        LM393 &
+        Comparação de tensão e geração
+        do sinal digital do sensor. \\
+
+        LCD 16$\times$2 &
+        Apresentação da velocidade de rotação. \\
+
+        PCF8574 &
+        Interface de comunicação I2C. \\
+
+        Dispositivo de reversão &
+        Comutação associada à alteração
+        do sentido de rotação. \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026).}
+\end{table}
+
+As especificações apresentadas constituem
+as referências de dimensionamento e
+instrumentação identificadas na documentação
+do projeto.
+
+A caracterização definitiva dos materiais
+magnéticos, das escovas, da bateria e dos
+componentes do estágio de potência depende
+das especificações dos elementos empregados
+no protótipo.
+
 \section{Construção do estator e do rotor}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
 \section{Implementação do enrolamento imbricado progressivo}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O projeto do enrolamento de armadura foi
+representado na memória de cálculo considerando
+oito ranhuras, oito segmentos comutadores
+e dois polos magnéticos.
+
+A configuração prevista corresponde ao
+enrolamento imbricado simplex progressivo,
+disposto em dupla camada e caracterizado
+pela existência de dois caminhos paralelos
+de corrente.
+
+A partir da equação da força contraeletromotriz,
+foi obtida uma estimativa inicial de
+472,22 condutores ativos.
+
+O arredondamento compatível com a distribuição
+uniforme em dupla camada resultou em
+480 condutores ativos, correspondentes
+a 240 espiras distribuídas em oito bobinas
+de 30 espiras cada.
+
+A representação teórica considera um passo
+polar de quatro ranhuras e um passo
+de comutador igual a:
+
+\begin{equation}
+    y_c = +1
+\end{equation}
+
+A distribuição dos lados ativos das bobinas
+e dos segmentos comutadores correspondentes
+encontra-se apresentada no capítulo de
+dimensionamento.
+
+Essa representação constitui a referência
+para a documentação do enrolamento e para
+a análise de conformidade com a configuração
+construtiva estabelecida.
+
+A correspondência entre a representação
+teórica e o conjunto físico depende da
+verificação das ligações, da continuidade
+elétrica e das condições de isolamento
+dos enrolamentos.
+
 \section{Montagem do comutador e das escovas}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
 \section{Implementação dos circuitos eletrônicos}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O desenvolvimento dos circuitos eletrônicos
+contempla a geração do sinal PWM, o acionamento
+da máquina, a reversão do sentido de rotação
+e o sistema de medição digital.
+
+O circuito integrado NE555 constitui o
+elemento responsável pela geração do sinal
+de controle, conforme os requisitos
+estabelecidos para o projeto.
+
+Para o sistema de instrumentação, foi
+desenvolvido um programa destinado à
+plataforma Arduino Uno, responsável pelo
+processamento dos sinais provenientes
+do sensor FC-03.
+
+O algoritmo do tacômetro contempla as
+seguintes funções:
+
+\begin{itemize}
+
+    \item Aquisição dos pulsos por meio
+    de interrupção externa;
+
+    \item Determinação da velocidade
+    pela contagem de pulsos;
+
+    \item Determinação da velocidade
+    pelo intervalo entre pulsos;
+
+    \item Rejeição de transições espúrias;
+
+    \item Suavização digital da velocidade
+    calculada;
+
+    \item Identificação da ausência
+    de pulsos;
+
+    \item Apresentação da velocidade
+    em display LCD;
+
+    \item Transmissão de informações
+    de diagnóstico pela interface serial.
+
+\end{itemize}
+
+A tabela a seguir apresenta os principais
+parâmetros da versão original do programa.
+
+\begin{table}[H]
+    \centering
+    \caption{Parâmetros do algoritmo do tacômetro}
+    \label{tab:parametros_tacometro}
+    \small
+    \renewcommand{\arraystretch}{1.35}
+
+    \begin{tabularx}{0.9\linewidth}{
+        @{}>{\raggedright\arraybackslash}X c@{}
+    }
+        \toprule
+        \textbf{Parâmetro} & \textbf{Valor} \\
+        \midrule
+        Frequência de clock & 16 MHz \\
+        Intervalo nominal de medição & 500 ms \\
+        Intervalo mínimo entre pulsos & 250 $\mu$s \\
+        Coeficiente de suavização & 0,40 \\
+        Comunicação serial & 115200 bit/s \\
+        Pulsos por revolução (configuração inicial) & 1 \\
+        Escala gráfica original & 4000 RPM \\
+        Dimensões do display & 16$\times$2 \\
+        Protocolo de comunicação & I2C \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026),
+    com base no código do microcontrolador.}
+\end{table}
+
+Para a comunicação com o display LCD,
+foi empregada a biblioteca \textit{hd44780},
+por meio da classe \textit{hd44780\_I2Cexp}.
+
+O programa contempla uma sequência de
+inicialização, seguida pela indicação
+numérica da velocidade, por uma barra
+gráfica proporcional à rotação e por um
+indicador animado de funcionamento.
+
+A escala gráfica não constitui um limite
+para a velocidade numérica calculada
+pelo programa.
+
+O parâmetro de pulsos por revolução deve
+corresponder à quantidade efetiva de
+pulsos produzidos pelo sensor durante
+uma revolução completa.
+
+O código desenvolvido encontra-se
+disponível no Apêndice B deste trabalho.
+
 \section{Integração e verificação do protótipo}
 \FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
 
