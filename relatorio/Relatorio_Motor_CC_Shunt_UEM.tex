@@ -14,6 +14,12 @@
 \usepackage{float}
 \usepackage{makeidx} % índice remissivo
 \usepackage[table,xcdraw]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.35}
 \makeindex
 
 
@@ -200,21 +206,522 @@
 
 \chapter{INTRODUÇÃO}
 \section{Contextualização das máquinas de corrente contínua}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+As máquinas elétricas de corrente contínua desempenham um
+papel importante nos sistemas de conversão eletromecânica
+de energia, sendo capazes de operar tanto como motores
+quanto como geradores. Quando utilizadas como motores,
+realizam a conversão de energia elétrica em energia
+mecânica por meio da interação entre campos magnéticos
+e correntes elétricas.
+
+Entre as principais características dos motores de
+corrente contínua, destacam-se a possibilidade de controle
+da velocidade de rotação, a capacidade de desenvolvimento
+de conjugado e a facilidade de reversão do sentido
+de giro.
+
+Essas características possibilitam sua aplicação em
+sistemas de acionamento industrial, equipamentos de
+transporte, sistemas automatizados e aplicações que
+exigem controle de movimento.
+
+Dentre as diferentes configurações de excitação,
+destaca-se o motor CC shunt, também denominado motor
+com excitação em derivação, no qual o enrolamento de
+campo é conectado em paralelo com o circuito da
+armadura. Essa configuração apresenta como característica
+a manutenção de uma velocidade relativamente constante
+diante de variações moderadas de carga, considerando
+condições adequadas de alimentação e excitação.
+
+Neste contexto, o presente trabalho aborda o
+desenvolvimento de um protótipo de motor CC shunt,
+associado a sistemas eletrônicos de controle de
+velocidade, monitoramento da rotação e reversão do
+sentido de giro.
+
+O projeto integra os conhecimentos adquiridos na
+disciplina de Máquinas Elétricas I aos conceitos de
+eletrônica analógica, eletrônica digital, instrumentação
+e sistemas de acionamento elétrico.
+
 \section{Objetivo geral e objetivos específicos}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+\subsection{Objetivo geral}
+
+Desenvolver um protótipo funcional de motor de corrente
+contínua com excitação em derivação (shunt), constituído
+por dois polos magnéticos, oito ranhuras no rotor e oito
+segmentos comutadores, utilizando um enrolamento
+imbricado simplex progressivo.
+
+O projeto contempla a integração de sistemas de partida
+autônoma, controle de velocidade por modulação por
+largura de pulso, medição digital da velocidade de
+rotação e reversão do sentido de giro, atendendo aos
+requisitos estabelecidos na disciplina de Máquinas
+Elétricas I.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}
+
+    \item Compreender os princípios físicos e elétricos
+    associados ao funcionamento das máquinas de
+    corrente contínua com excitação em derivação;
+
+    \item Desenvolver uma máquina constituída por dois
+    polos magnéticos, oito ranhuras no rotor e oito
+    segmentos comutadores;
+
+    \item Empregar um enrolamento de armadura imbricado
+    simplex progressivo, respeitando as características
+    construtivas estabelecidas para o projeto;
+
+    \item Atender ao requisito de partida autônoma
+    mediante alimentação por bateria, sem necessidade
+    de auxílio mecânico externo;
+
+    \item Estimar os principais parâmetros elétricos
+    e mecânicos da máquina, incluindo corrente,
+    potência, conjugado e velocidade de rotação;
+
+    \item Desenvolver um circuito de controle de
+    velocidade por modulação por largura de pulso
+    (PWM), utilizando o circuito integrado NE555;
+
+    \item Desenvolver um tacômetro digital utilizando
+    a plataforma Arduino Uno e o sensor óptico
+    infravermelho FC-03;
+
+    \item Apresentar a velocidade de rotação em RPM,
+    em tempo real, por meio de um display LCD
+    alfanumérico;
+
+    \item Analisar experimentalmente a relação entre
+    o ciclo de trabalho do sinal PWM e a velocidade
+    de rotação da máquina, utilizando um osciloscópio
+    e o tacômetro desenvolvido;
+
+    \item Incorporar um sistema de reversão do sentido
+    de rotação mediante um dispositivo de comutação
+    eletricamente adequado;
+
+    \item Investigar os princípios de funcionamento,
+    características técnicas, parâmetros elétricos,
+    aplicações e equações associadas aos componentes
+    utilizados no projeto;
+
+    \item Avaliar o desempenho do protótipo e sua
+    conformidade com os requisitos estabelecidos
+    para o trabalho.
+
+\end{itemize}
+
 \section{Justificativa do projeto}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O estudo das máquinas elétricas de corrente contínua
+constitui uma etapa fundamental na formação do
+engenheiro eletricista, uma vez que envolve conceitos
+de eletromagnetismo, conversão de energia, circuitos
+elétricos e sistemas de acionamento.
+
+Embora esses conceitos possam ser analisados por meio
+de modelos matemáticos e representações teóricas,
+o desenvolvimento de um protótipo permite estabelecer
+uma relação direta entre os conhecimentos adquiridos
+em sala de aula e o comportamento observado em uma
+máquina elétrica real.
+
+Para o desenvolvimento deste trabalho, foi estabelecida
+a configuração de excitação em derivação (shunt),
+constituindo um requisito específico atribuído à equipe.
+Dessa forma, o desenvolvimento do protótipo deverá
+respeitar as características construtivas e operacionais
+correspondentes a essa configuração, conforme as
+orientações do docente da disciplina.
+
+A utilização de um enrolamento imbricado simplex
+progressivo, associada à configuração de dois polos,
+oito ranhuras e oito segmentos comutadores, permite
+aprofundar a compreensão dos processos de distribuição
+dos enrolamentos, formação dos caminhos paralelos
+de corrente e comutação elétrica.
+
+A integração de um circuito de controle PWM,
+desenvolvido a partir do temporizador NE555,
+possibilita investigar a influência da tensão média
+aplicada à armadura sobre a velocidade de rotação,
+considerando a manutenção das condições de excitação
+do campo.
+
+Complementarmente, o desenvolvimento de um tacômetro
+digital permite quantificar a resposta da máquina
+às variações impostas pelo sistema de controle.
+A utilização de um sensor óptico associado a um
+microcontrolador e a um display LCD proporciona
+uma interface de monitoramento independente do
+circuito de acionamento.
+
+O sistema de reversão do sentido de giro, por sua vez,
+contribui para a compreensão da relação entre o fluxo
+magnético, a corrente de armadura e o sentido do
+conjugado eletromagnético desenvolvido.
+
+Além dos aspectos técnicos, o projeto apresenta
+relevância acadêmica por estimular a integração
+entre diferentes áreas da Engenharia Elétrica,
+o trabalho em equipe, a interpretação de documentos
+técnicos e a análise crítica de resultados
+experimentais.
+
+Dessa forma, o desenvolvimento do motor CC shunt
+justifica-se como uma atividade de caráter teórico
+e experimental, permitindo consolidar os conhecimentos
+da disciplina de Máquinas Elétricas I e compreender
+os desafios associados ao desenvolvimento de sistemas
+eletromecânicos.
 
 \chapter{DESCRIÇÃO DO PROBLEMA E REQUISITOS}
 \section{Descrição do desafio proposto}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+O desafio proposto na disciplina de Máquinas Elétricas I
+consiste no desenvolvimento de um protótipo de motor
+de corrente contínua, contemplando aspectos construtivos,
+elétricos, mecânicos e eletrônicos associados ao
+funcionamento da máquina.
+
+Para o desenvolvimento deste trabalho, a equipe
+selecionou a configuração de excitação em derivação
+(shunt), respeitando os requisitos construtivos e
+operacionais estabelecidos pelo docente da disciplina.
+
+O projeto não se restringe à construção da máquina
+elétrica, abrangendo também o desenvolvimento de
+sistemas auxiliares responsáveis pelo controle da
+velocidade, pela medição da rotação e pela reversão
+do sentido de giro.
+
+Um dos principais desafios consiste em obter uma
+máquina capaz de iniciar seu movimento de maneira
+autônoma, mediante alimentação por bateria, sem
+necessidade de intervenção mecânica externa.
+
+Além disso, o protótipo deve possibilitar a variação
+controlada da velocidade de rotação, permitindo
+observar experimentalmente a relação entre o sinal
+de acionamento aplicado e a resposta mecânica
+da máquina.
+
+O atendimento aos requisitos deverá ser avaliado
+por meio de ensaios experimentais, considerando
+a conformidade construtiva, a partida autônoma,
+o funcionamento do tacômetro digital, o controle
+de velocidade e a reversão do sentido de rotação.
+
+O desenvolvimento também contempla a documentação
+técnica dos componentes empregados, incluindo seus
+princípios de funcionamento, características elétricas,
+aplicações e equações pertinentes.
+
 \section{Requisitos construtivos do motor}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A configuração construtiva da máquina foi definida
+a partir dos requisitos obrigatórios estabelecidos
+para o desenvolvimento do projeto.
+
+O protótipo deverá apresentar excitação em derivação,
+caracterizada pela associação em paralelo entre o
+enrolamento de campo e o circuito de armadura.
+
+A estrutura magnética deverá ser constituída por
+dois polos, responsáveis pelo estabelecimento do
+campo magnético necessário à conversão
+eletromecânica de energia.
+
+O rotor deverá apresentar oito ranhuras destinadas
+à distribuição dos condutores do enrolamento de
+armadura, enquanto o comutador deverá possuir
+oito segmentos condutores eletricamente isolados
+entre si.
+
+O enrolamento de armadura deverá ser do tipo
+imbricado simplex progressivo, apresentando passo
+de comutador positivo e unitário.
+
+A Tabela \ref{tab:requisitos_construtivos} apresenta
+a síntese das características construtivas
+estabelecidas para o protótipo.
+
+\begin{table}[H]
+    \centering
+    \caption{Requisitos construtivos do motor CC shunt}
+    \label{tab:requisitos_construtivos}
+    \small
+
+    \begin{tabularx}{0.85\textwidth}{Lc}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Especificação} \\
+        \midrule
+        Tipo de máquina       & Motor CC \\
+        Tipo de excitação     & Shunt \\
+        Número de polos       & 2 \\
+        Número de ranhuras    & 8 \\
+        Segmentos comutadores & 8 \\
+        Tipo de enrolamento   & Imbricado \\
+        Multiplexidade        & Simplex \\
+        Progressão            & Progressiva \\
+        Passo do comutador    & $+1$ \\
+        Caminhos paralelos    & 2 \\
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026).}
+\end{table}
+
+As quantidades de polos magnéticos, ranhuras e
+segmentos comutadores constituem requisitos
+obrigatórios, não sendo admitidas alterações
+nesses parâmetros.
+
+Os demais aspectos construtivos deverão ser
+compatíveis com as características elétricas
+e mecânicas previstas para a máquina, considerando
+a integridade estrutural, o isolamento elétrico
+e a segurança operacional do conjunto.
+
 \section{Requisitos de partida e funcionamento}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+A partida autônoma constitui um dos principais
+requisitos operacionais estabelecidos para o
+protótipo de motor CC shunt.
+
+A máquina deverá ser capaz de iniciar seu movimento
+a partir da aplicação da alimentação elétrica
+proveniente de uma bateria, sem a necessidade de
+impulsos mecânicos ou quaisquer formas de auxílio
+externo ao movimento do rotor.
+
+No instante inicial da partida, a velocidade
+angular da máquina é nula e, consequentemente,
+a força contraeletromotriz induzida na armadura
+também é nula.
+
+Essa condição resulta em uma solicitação inicial
+de corrente superior àquela observada durante
+o funcionamento em regime permanente, tornando
+necessária a consideração das características
+elétricas da máquina e dos dispositivos de
+acionamento empregados.
+
+O conjugado eletromagnético desenvolvido deverá
+ser suficiente para superar os esforços resistentes
+associados ao atrito mecânico e às demais condições
+de carga presentes durante a partida.
+
+Após o início do movimento, espera-se que a máquina
+apresente aceleração até atingir uma condição
+estável de funcionamento, compatível com sua
+velocidade nominal e com as condições de alimentação.
+
+Os principais critérios operacionais estabelecidos
+para o protótipo são:
+
+\begin{itemize}
+
+    \item Partida autônoma mediante alimentação
+    por bateria;
+
+    \item Ausência de auxílio mecânico externo
+    durante a partida;
+
+    \item Desenvolvimento de conjugado suficiente
+    para iniciar o movimento do rotor;
+
+    \item Continuidade do movimento de rotação
+    após a partida;
+
+    \item Estabilidade de funcionamento em
+    regime permanente;
+
+    \item Compatibilidade entre os parâmetros
+    elétricos da máquina e os limites operacionais
+    dos componentes empregados;
+
+    \item Preservação da integridade elétrica,
+    térmica e mecânica do protótipo.
+
+\end{itemize}
+
+A verificação experimental desses requisitos deverá
+ocorrer em condições controladas de laboratório,
+com supervisão técnica e proteção adequada dos
+elementos girantes.
+
+Os resultados obtidos permitirão avaliar a
+capacidade de partida e a estabilidade operacional
+da máquina desenvolvida.
+
 \section{Requisitos de controle de velocidade, medição de RPM e reversão}
-\FALTA{Desenvolver esta seção com fundamentação, cálculos, diagramas e/ou evidências aplicáveis.}
+
+Além dos requisitos construtivos e de partida,
+o projeto contempla três funcionalidades
+complementares: o controle da velocidade de
+rotação, o monitoramento digital da velocidade
+e a reversão do sentido de giro da máquina.
+
+\subsection{Controle de velocidade}
+
+O controle de velocidade deverá ser realizado
+por meio de um circuito de modulação por largura
+de pulso (PWM), desenvolvido utilizando o
+circuito integrado NE555.
+
+O sistema deverá possibilitar a variação do ciclo
+de trabalho do sinal PWM, permitindo modificar
+a tensão média associada ao acionamento da
+armadura e, consequentemente, a velocidade
+de rotação da máquina.
+
+A verificação do funcionamento do circuito
+deverá ser realizada por meio de um osciloscópio,
+possibilitando observar a forma de onda gerada
+e as alterações na largura dos pulsos.
+
+Simultaneamente, a velocidade de rotação deverá
+ser acompanhada por meio do tacômetro digital,
+permitindo estabelecer uma relação experimental
+entre o ciclo de trabalho do sinal PWM e a
+resposta mecânica do motor.
+
+\subsection{Medição da velocidade de rotação}
+
+O sistema de medição deverá utilizar um
+microcontrolador digital capaz de processar
+os sinais provenientes de um sensor de rotação
+e determinar a velocidade da máquina em
+rotações por minuto (RPM).
+
+Para atender a esse requisito, foram selecionados
+a plataforma Arduino Uno, o sensor óptico
+infravermelho FC-03 e um display LCD alfanumérico
+de 16 colunas e duas linhas, associado à
+interface PCF8574.
+
+O tacômetro deverá atender aos seguintes
+requisitos funcionais:
+
+\begin{itemize}
+
+    \item Aquisição dos sinais provenientes
+    do sensor de rotação;
+
+    \item Conversão dos pulsos detectados
+    em valores de velocidade expressos em RPM;
+
+    \item Atualização periódica das informações
+    apresentadas no display LCD;
+
+    \item Identificação da ausência de rotação;
+
+    \item Acompanhamento das variações de
+    velocidade durante a atuação do controle PWM;
+
+    \item Funcionamento independente do
+    circuito gerador do sinal PWM.
+
+\end{itemize}
+
+A confiabilidade das medições deverá ser avaliada
+experimentalmente, considerando a quantidade de
+pulsos por revolução, a resolução temporal do
+microcontrolador e a influência de possíveis
+interferências elétricas.
+
+\subsection{Reversão do sentido de rotação}
+
+O protótipo deverá incorporar um sistema capaz
+de modificar o sentido de rotação da máquina
+por meio de um dispositivo de comutação
+eletricamente adequado.
+
+O dispositivo selecionado deverá apresentar
+características compatíveis com a tensão de
+alimentação, a corrente solicitada pela máquina
+e a natureza indutiva dos seus enrolamentos.
+
+Entre as alternativas apresentadas para o
+atendimento desse requisito, encontram-se
+as chaves de contato duplo reversível e
+os circuitos em ponte H.
+
+O sistema deverá possibilitar a operação da
+máquina nos dois sentidos de rotação, respeitando
+os limites elétricos e mecânicos do conjunto.
+
+A verificação da funcionalidade deverá considerar
+a correta alteração do sentido de giro e a
+preservação da integridade dos componentes
+envolvidos no acionamento.
+
+\subsection{Critérios de avaliação funcional}
+
+A Tabela \ref{tab:requisitos_funcionais} apresenta
+os critérios estabelecidos para a verificação
+experimental dos sistemas desenvolvidos.
+
+\begin{table}[H]
+    \centering
+    \caption{Critérios de avaliação funcional do protótipo}
+    \label{tab:requisitos_funcionais}
+    \small
+
+    \begin{tabularx}{\textwidth}{
+        >{\raggedright\arraybackslash}p{0.32\textwidth} L
+    }
+        \toprule
+        \textbf{Requisito} &
+        \textbf{Critério de verificação} \\
+        \midrule
+
+        Partida autônoma &
+        Início da rotação sem auxílio mecânico externo. \\
+
+        Funcionamento &
+        Manutenção da rotação em condição estável. \\
+
+        Controle PWM &
+        Variação da largura dos pulsos observada
+        no osciloscópio. \\
+
+        Controle de velocidade &
+        Alteração da velocidade em resposta à
+        variação do ciclo de trabalho. \\
+
+        Tacômetro digital &
+        Medição da velocidade de rotação em RPM. \\
+
+        Display LCD &
+        Apresentação e atualização dos valores
+        de velocidade durante o funcionamento. \\
+
+        Reversão &
+        Verificação da operação nos dois sentidos
+        de rotação. \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelos autores (2026).}
+\end{table}
+
+Os critérios apresentados constituem a base para
+a avaliação experimental do protótipo, permitindo
+identificar o grau de atendimento aos requisitos
+estabelecidos para o desenvolvimento do trabalho.
 
 \chapter{FUNDAMENTAÇÃO TEÓRICA}
 \section{Princípio de funcionamento do motor CC shunt}
